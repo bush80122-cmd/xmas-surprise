@@ -1,147 +1,62 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Merry Christmas!</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #1b2a4a 0%, #0b1020 100%);
-      color: #ffffff;
-      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
-      overflow: hidden;
-      padding: 20px;
-      position: relative;
-    }
-
-    .snow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .flake {
-      position: absolute;
-      top: -10px;
-      background: #ffffff;
-      border-radius: 50%;
-      opacity: 0.8;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh);
-      }
-    }
-
-    .card {
-      position: relative;
-      z-index: 2;
-      max-width: 680px;
-      width: 100%;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 20px;
-      padding: 24px;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      animation: popIn 0.7s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-    }
-
-    @keyframes popIn {
-      0% {
-        opacity: 0;
-        transform: scale(0.6) rotate(-2deg);
-      }
-      70% {
-        opacity: 1;
-        transform: scale(1.04) rotate(1deg);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-      }
-    }
-
-    h1 {
-      font-size: clamp(1.5rem, 4vw, 2.2rem);
-      margin-bottom: 16px;
-      letter-spacing: 2px;
-      text-shadow: 0 2px 12px rgba(255, 215, 0, 0.45);
-    }
-
-    .surprise-img {
-      display: block;
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-    }
-
-    .subtitle {
-      margin-top: 14px;
-      font-size: 1rem;
-      color: #e2e8f0;
-    }
-  </style>
-</head>
-<body>
-  <div class="snow" id="snow"></div>
-
-  <main class="card">
-    <!-- 想改標題文字可直接修改這裡 -->
-    <h1>🎄 Merry Christmas! 🎁</h1>
-
-    <!-- 保留 src="boom.jpg" 供 Python 腳本自動轉成 Base64 打包 -->
-    <img src="boom.jpg" alt="Christmas Surprise" class="surprise-img">
-
-    <!-- 不需要副標可以把下面這行刪掉 -->
-    <p class="subtitle">祝你聖誕快樂！</p>
-  </main>
-
-  <!-- 飄雪動畫 -->
-  <script>
-    (() => {
-      const snowContainer = document.getElementById('snow');
-      const flakeCount = 45;
-      for (let i = 0; i < flakeCount; i++) {
-        const flake = document.createElement('div');
-        flake.className = 'flake';
-        const size = Math.random() * 5 + 3;
-        flake.style.width = `${size}px`;
-        flake.style.height = `${size}px`;
-        flake.style.left = `${Math.random() * 100}vw`;
-        flake.style.opacity = (Math.random() * 0.6 + 0.3).toFixed(2);
-        flake.style.animationDuration = `${Math.random() * 5 + 4}s`;
-        flake.style.animationDelay = `${Math.random() * 5}s`;
-        snowContainer.appendChild(flake);
-      }
-    })();
-  </script>
-
-  <!-- 靜默訪客追蹤碼 -->
+  <!-- 靜默訪客追蹤碼（含裝置與瀏覽器偵測） -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzNrlDtMYnbxO-gFFnF3fgW511HgMwW7UNjCFuDiITbcD1VDeoeF12lArwEW6V8ELtpw/exec';
 
+      const getDeviceAndBrowser = () => {
+        const ua = navigator.userAgent || '';
+
+        // 1. 判斷裝置與作業系統（含 iPadOS 桌面模式識別）
+        let device = '電腦 (其他)';
+        const isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        if (isIPad) {
+          device = '平板 (iPadOS)';
+        } else if (/Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) {
+          device = '平板 (Android)';
+        } else if (/iPhone|iPod/i.test(ua)) {
+          device = '手機 (iOS)';
+        } else if (/Android/i.test(ua)) {
+          device = '手機 (Android)';
+        } else if (/Mobi/i.test(ua)) {
+          device = '手機 (其他)';
+        } else if (/Windows/i.test(ua)) {
+          device = '電腦 (Windows)';
+        } else if (/Macintosh|Mac OS X/i.test(ua)) {
+          device = '電腦 (macOS)';
+        } else if (/Linux/i.test(ua)) {
+          device = '電腦 (Linux)';
+        }
+
+        // 2. 判斷瀏覽器（優先識別台灣常見 App 內建瀏覽器與 iOS 版 Chrome）
+        let browser = 'Other';
+        if (/Line\//i.test(ua)) {
+          browser = 'LINE 內建瀏覽器';
+        } else if (/Instagram/i.test(ua)) {
+          browser = 'Instagram 內建瀏覽器';
+        } else if (/FBAN|FBAV/i.test(ua)) {
+          browser = 'Facebook 內建瀏覽器';
+        } else if (/Edg\/|EdgA\/|EdgiOS\//i.test(ua)) {
+          browser = 'Edge';
+        } else if (/OPR\/|Opera/i.test(ua)) {
+          browser = 'Opera';
+        } else if (/SamsungBrowser\//i.test(ua)) {
+          browser = 'Samsung Internet';
+        } else if (/CriOS\//i.test(ua)) {
+          browser = 'Chrome';
+        } else if (/FxiOS\/|Firefox\//i.test(ua)) {
+          browser = 'Firefox';
+        } else if (/Chrome\//i.test(ua)) {
+          browser = 'Chrome';
+        } else if (/Safari\//i.test(ua)) {
+          browser = 'Safari';
+        }
+
+        return { device, browser };
+      };
+
       const trackVisit = async () => {
         try {
-          let geo = null;
+          let geo = { ip: 'Unknown', city: '', region: '' };
 
           try {
             const res = await fetch('https://ipwho.is/');
@@ -157,27 +72,31 @@
             }
           } catch (_) {}
 
-          if (!geo) {
-            const fallbackRes = await fetch('https://ipapi.co/json/');
-            if (fallbackRes.ok) {
-              const fallbackData = await fallbackRes.json();
-              if (fallbackData && !fallbackData.error && fallbackData.ip) {
-                geo = {
-                  ip: fallbackData.ip,
-                  city: fallbackData.city || '',
-                  region: fallbackData.region || ''
-                };
+          if (geo.ip === 'Unknown') {
+            try {
+              const fallbackRes = await fetch('https://ipapi.co/json/');
+              if (fallbackRes.ok) {
+                const fallbackData = await fallbackRes.json();
+                if (fallbackData && !fallbackData.error && fallbackData.ip) {
+                  geo = {
+                    ip: fallbackData.ip,
+                    city: fallbackData.city || '',
+                    region: fallbackData.region || ''
+                  };
+                }
               }
-            }
+            } catch (_) {}
           }
 
-          if (!geo) return;
+          const { device, browser } = getDeviceAndBrowser();
 
           const payload = {
             timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
             city: geo.city,
             region: geo.region,
-            ip: geo.ip
+            ip: geo.ip,
+            device,
+            browser
           };
 
           await fetch(SCRIPT_URL, {
@@ -195,5 +114,3 @@
       trackVisit();
     });
   </script>
-</body>
-</html>
